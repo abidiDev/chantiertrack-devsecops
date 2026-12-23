@@ -1,0 +1,23 @@
+name: Tickets
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  ticket:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Afficher le titre
+        env:
+          TITRE: ${{ github.event.pull_request.title }}
+        run: printf '%s\n' "Nouveau ticket : $TITRE"
+      - name: Verifier la configuration du deploiement
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          DEPLOY_TOKEN: ${{ secrets.DEPLOY_TOKEN }}
+        run: |
+          if [ -n "$DEPLOY_TOKEN" ]; then
+            echo "Secret configure"
+          else
+            echo "Aucun deploiement configure"
+          fi
