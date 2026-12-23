@@ -67,7 +67,7 @@ def ping():
         abort(400)
     # Liste d'arguments, pas de shell
     out = subprocess.run(["ping", "-c", "1", ip], capture_output=True, text=True, timeout=5)  # nosec B603
-    return "<pre>" + out.stdout + "</pre>"
+    return render_template_string("<pre>{{ output }}</pre>", output=out.stdout)
 
 
 @app.route("/import", methods=["POST"])
